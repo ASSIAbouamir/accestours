@@ -1,0 +1,288 @@
+/* Premium Responsive Profile Styling - Light Theme matching site design */
+
+.w3l-inner-banner-main .about-inner {
+    min-height: 220px !important;
+    padding: 60px 0px 40px !important;
+}
+
+.profile-container-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    width: 100%;
+    align-items: stretch; /* Stretch columns to the same height */
+}
+
+/* Left Sidebar Card */
+.profile-sidebar-card {
+    background: #ffffff;
+    border: 1px solid #eef2f5;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Take full height of column */
+}
+
+/* Right Content Card */
+.profile-detail-card {
+    background: #ffffff;
+    border: 1px solid #eef2f5;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribute spacing nicely */
+    height: 100%; /* Take full height of column */
+}
+
+/* Avatar styling */
+.profile-avatar-wrapper {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #40bad5;
+    box-shadow: 0 8px 24px rgba(64, 186, 213, 0.15);
+}
+
+.profile-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0b1a20;
+}
+
+.profile-name span {
+    color: #038ccf;
+    text-transform: uppercase;
+}
+
+/* Updated Turquoise Role Badge (larger size, no yellow) */
+.profile-badge-new {
+    display: inline-block;
+    background: rgba(64, 186, 213, 0.1);
+    border: 1px solid rgba(64, 186, 213, 0.25);
+    color: #038ccf;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+}
+
+/* Statistics Grid Section */
+.profile-stats-section {
+    border-top: 1px solid #eef2f5;
+    margin-top: auto; /* Push to bottom of sidebar card */
+    padding-top: 25px;
+    text-align: left;
+}
+
+.stats-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0b1a20;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stats-title i {
+    color: #40bad5;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f7f9fb;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+}
+
+.stat-item.last-stat {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.stat-label {
+    color: #5e6f7a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.stat-label i {
+    color: #038ccf;
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+}
+
+.stat-val {
+    font-weight: 700;
+    color: #0b1a20;
+    font-size: 15px;
+}
+
+.stat-val-date {
+    font-weight: 500;
+    color: #5e6f7a;
+    font-size: 13px;
+}
+
+.active-status {
+    color: #28a745 !important;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.active-status i {
+    font-size: 8px;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* Biography & Account Details Icons (larger size) */
+.profile-bio-section {
+    border-bottom: 1px solid #eef2f5;
+    padding-bottom: 25px;
+    margin-bottom: 10px;
+}
+
+.profile-bio-section h3, .profile-info-section h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0b1a20;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bio-icon-large {
+    font-size: 24px; /* 20% to 30% larger */
+    color: #40bad5;
+}
+
+.profile-bio-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #5e6f7a;
+    font-weight: 400;
+}
+
+/* Detailed Info List Styling */
+.info-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eef2f5;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+}
+
+.info-row-item.no-border {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #5e6f7a;
+    font-weight: 500;
+}
+
+.info-icon-large {
+    font-size: 20px; /* 20% to 30% larger */
+    color: #038ccf;
+    width: 24px;
+    text-align: center;
+}
+
+.info-item-right {
+    color: #0b1a20;
+    font-weight: 600;
+}
+
+/* Responsive adjustment */
+@media (max-width: 991px) {
+    .profile-container-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* Child Pills list */
+.profile-children-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.child-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(64, 186, 213, 0.08);
+    border: 1px solid rgba(64, 186, 213, 0.2);
+    color: #038ccf !important;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.child-pill:hover {
+    background: #40bad5;
+    color: #ffffff !important;
+    border-color: #40bad5;
+    transform: translateY(-1px);
+}
+
+.child-pill i {
+    font-size: 12px;
+}

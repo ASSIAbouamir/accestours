@@ -1,0 +1,99 @@
+
+  
+<?php
+//index.php
+
+$error = '';
+$name = '';
+$email = '';
+$subject = '';
+$message = '';
+
+function clean_text($string)
+{
+ $string = trim($string);
+ $string = stripslashes($string);
+ $string = htmlspecialchars($string);
+ return $string;
+}
+
+if(isset($_POST["btn-contact"]))
+{
+ if(empty($_POST["Name"]))
+ {
+  echo $error .= '<p><label class="text-danger">Please Enter your Name</label></p>';
+ }
+ else
+ {
+  $name = clean_text($_POST["Name"]);
+  if(!preg_match("/^[a-zA-Z ]*$/",$name))
+  {
+  echo $error .= '<p><label class="text-danger">Only letters and white space allowed</label></p>';
+  }
+ }
+ if(empty($_POST["Email"]))
+ {
+  echo $error .= '<p><label class="text-danger">Please Enter your Email</label></p>';
+ }
+ else
+ {
+  $email = clean_text($_POST["Email"]);
+  if(!filter_var($email, FILTER_VALIDATE_EMAIL))
+  {
+  echo $error .= '<p><label class="text-danger">Invalid email format</label></p>';
+  }
+ }
+ if(empty($_POST["Subject"]))
+ {
+ echo $error .= '<p><label class="text-danger">Subject is required</label></p>';
+ }
+ else
+ {
+  $subject = clean_text($_POST["Subject"]);
+ }
+ if(empty($_POST["Message"]))
+ {
+ echo $error .= '<p><label class="text-danger">Message is required</label></p>';
+ }
+ else
+ {
+  $message = clean_text($_POST["Message"]);
+ }
+
+ 
+ if($error == '')
+ {
+require 'class.phpmailer.php';
+  $mail = new PHPMailer;
+  $mail->IsSMTP();        //Sets Mailer to send message using SMTP
+  $mail->Host = 'smtpout.secureserver.net';  //Sets the SMTP hosts
+  $mail->Port = '8080';      //Sets the default SMTP server port
+  $mail->SMTPAuth = true;       //Sets SMTP authentication. Utilizes the Username and Password variables
+  $mail->Username = 'assia';     //Sets SMTP username
+  $mail->Password = '';     //Sets SMTP password
+  $mail->SMTPSecure = '';       //Sets connection prefix. Options are "", "ssl" or "tls"
+  $mail->From = $_POST["Email"];     //Sets the From email address for the message
+  $mail->FromName = $_POST["Name"];    //Sets the From name of the message
+  $mail->AddAddress('assialsm0@gmail.com', 'Assia');//Adds a "To" address
+  $mail->AddCC($_POST["Email"], $_POST["Name"]); //Adds a "Cc" address
+  $mail->WordWrap = 50;       //Sets word wrapping on the body of the message to a given number of characters
+  $mail->IsHTML(true);       //Sets message type to HTML    
+  $mail->Subject = $_POST["Subject"];    //Sets the Subject of the message
+  $mail->Body = $_POST["Message"];    //An HTML or plain text message body
+
+ if($mail->Send())        //Send an Email. Return true on success or false on error
+  {
+     
+   $error = '<label class="text-success">Thank you for contacting us</label>';
+   echo $error;
+  }
+  else
+  {
+
+  echo $error = '<label class="text-danger">There is an Error</label>';
+  }
+ 
+ }
+}
+
+?>
