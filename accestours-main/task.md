@@ -1,0 +1,44 @@
+# TODO List - Complete Redesign & Customization
+
+- [x] Update lang.php with footer translations, social networks text, and about section strings
+- [x] Update footer.php with dynamic copyright and follow adventures text
+- [x] Refactor about.php:
+  - [x] Use shared footer instead of inline hardcoded footer
+  - [x] Alternating light/dark sections matching site theme
+  - [x] Metrics section with counter animation
+  - [x] Values, timeline (horizontal layout), certificiations, testimonials, team cards and CTA banners updated
+- [x] Fix login page:
+  - [x] Add dynamic animated eyes tracking email inputs
+  - [x] Add hands covering eyes when focusing password input
+  - [x] Style header menu to remain visible on the light login page background
+- [x] Refactor profile.php:
+  - [x] Redesign as a Parent Profile tailored to travelers
+  - [x] Align Left and Right cards to have exact symmetrical heights
+  - [x] Connect database logic to count children dynamically (Enfants suivis: 1)
+  - [x] List children names dynamically under the details card (Sarah, Ahmed, etc.)
+  - [x] Use turquoise primary badge colors and increase icon sizes by 25%
+  - [x] Add new details fields: Téléphone, Ville, Date de création, Rôle, Dernière connexion
+  - [x] Auto-update biography text to professional version (developer only)
+  - [x] Change role badge to "Parent & Développeuse"
+  - [x] Remove photos published and add Trip Duration stat (7 Jours)
+- [x] Redesign listChilds.php:
+  - [x] Replace brown table layout with a responsive cards grid
+  - [x] Include child avatar, "Suivi Actif" tag, and click navigation
+  - [x] Add missing shared footer.php
+- [x] Refactor yourchild.php:
+  - [x] Fully convert page to modern light theme (white containers on soft gray bg)
+  - [x] Style skill bars, progress ratings, and journal cards
+  - [x] Configure Chart.js to use dark text for visibility on light theme
+  - [x] Auto-update child statistics in database to realistic varied percentages (no longer all 100%)
+- [x] Redesign planning.php:
+  - [x] Fully convert weekly schedule layout and CSS to modern light theme (white bg wrapper)
+  - [x] Remove overlays and legacy dark elements
+  - [x] Switch Leaflet Map to premium Light Voyager tile layer with turquoise pin icon
+  - [x] Replace gold/yellow highlights on hexagon hover states with brand-themed turquoise/blue colors
+- [x] Replace admin.php with Parent Declarations & Alerts Portal:
+  - [x] Replace coordinator tools with Parent Declarations portal
+  - [x] Implement child registration form (submits to database)
+  - [x] Implement medical/allergy alert form (updates child record in database)
+  - [x] Style portal with symmetrical light theme container cards
+  - [x] Update menu.php and lang.php to link to "Déclarations & Alertes" (nav_alerts)
+- [x] Verify all pages via browser subagent

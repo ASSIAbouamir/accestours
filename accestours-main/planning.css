@@ -1,0 +1,239 @@
+/* Acces Tours Premium Hexagonal Weekly Planner Styling - Light Theme */
+
+.hexagon-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 0;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hexagon-item {
+  cursor: pointer;
+  width: 200px;
+  height: 173.20508px;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transform: rotate(30deg);
+  z-index: 1;
+}
+
+.hexagon-item:hover {
+  z-index: 5;
+  transform: rotate(30deg) scale(1.1);
+}
+
+.hex-item {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  width: 100px;
+  height: 173.20508px;
+}
+
+.hex-item:first-child {
+  z-index: 0;
+  transform: scale(0.95);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hex-item:last-child {
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hex-item div {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 173.20508px;
+  transform-origin: center center;
+  background: #ffffff;
+  border-left: 1px solid rgba(64, 186, 213, 0.3);
+  border-right: 1px solid rgba(64, 186, 213, 0.3);
+  transition: all 0.4s ease;
+}
+
+.hex-item div::before, .hex-item div::after {
+  background-color: rgba(64, 186, 213, 0.35);
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  transition: all 0.4s ease;
+}
+
+.hex-item div:before {
+  top: 0;
+}
+
+.hex-item div:after {
+  bottom: 0;
+}
+
+/* Rotation layers for building the hexagon shape */
+.hex-item div:nth-child(1) { transform: rotate(0deg); }
+.hex-item div:nth-child(2) { transform: rotate(60deg); }
+.hex-item div:nth-child(3) { transform: rotate(120deg); }
+
+/* Hover effects for hexagon background and border */
+.hexagon-item:hover .hex-item div {
+  background: linear-gradient(135deg, #40bad5 0%, #038ccf 100%);
+  border-color: #038ccf;
+  box-shadow: 0 8px 20px rgba(64, 186, 213, 0.25);
+}
+
+.hexagon-item:hover .hex-item div::before,
+.hexagon-item:hover .hex-item div::after {
+  background-color: #40bad5;
+}
+
+/* Content inside the hexagon */
+.hex-content {
+  color: #0b1a20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  width: 156px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+  transform: rotate(-30deg);
+  text-decoration: none;
+  z-index: 3;
+}
+
+.hex-content .hex-content-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.hex-content .title h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b1a20;
+  margin: 0;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.hexagon-item:hover .title h4 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Specific alignments for desktop layout of the weekly schedule */
+.pt-table.desktop-768 .pt-tablecell {
+  padding-bottom: 60px;
+  padding-top: 40px;
+}
+
+.site-wrapper {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #eef2f5;
+  padding: 40px 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 767px) {
+  .hexagon-menu {
+    gap: 40px;
+  }
+  .hexagon-item {
+    margin: 0 auto;
+  }
+}
+
+/* Program Page Sidebar Panel */
+.program-sidebar {
+  background: #ffffff;
+  border: 1px solid #eef2f5;
+  border-radius: 20px;
+  padding: 30px;
+  color: #0b1a20;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  font-family: 'Outfit', sans-serif;
+  text-align: left;
+}
+
+.sidebar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0b1a20;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eef2f5;
+  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-title i {
+  color: #40bad5;
+}
+
+.sidebar-card {
+  background: #f7f9fb;
+  border: 1px solid #eef2f5;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.sidebar-card:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-card h5 {
+  color: #038ccf;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-card p {
+  font-size: 14px;
+  color: #5e6f7a;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+}
+
+.sidebar-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef2f5;
+  font-size: 14px;
+}
+
+.sidebar-stat-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sidebar-stat-row span {
+  color: #5e6f7a;
+  font-weight: 500;
+}
+
+.sidebar-stat-row strong {
+  color: #0b1a20;
+  font-weight: 700;
+}

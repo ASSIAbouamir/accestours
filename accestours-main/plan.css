@@ -1,0 +1,94 @@
+/* Acces Tours Premium Timeline CSS - Day Activities - Light Theme */
+
+.timeline {
+  background: #ffffff;
+  border: 1px solid #eef2f5;
+  border-radius: 24px;
+  color: #0b1a20;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  font-family: 'Outfit', sans-serif;
+  margin: 40px auto;
+  max-width: 800px;
+}
+
+.timeline ul {
+  list-style-type: none;
+  border-left: 2px solid rgba(64, 186, 213, 0.3);
+  padding: 10px 0 10px 30px;
+  margin: 0;
+}
+
+.timeline ul li {
+  padding: 0 0 40px 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.timeline ul li:last-child {
+  padding-bottom: 0;
+}
+
+/* Time display pill in brand colors */
+.timeline ul li span {
+  display: inline-block;
+  background: rgba(64, 186, 213, 0.08);
+  border: 1px solid rgba(64, 186, 213, 0.25);
+  color: #038ccf;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.timeline ul li .content h3 {
+  color: #0b1a20;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.timeline ul li .content p {
+  color: #5e6f7a;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Timeline dot nodes */
+.timeline ul li:before {
+  position: absolute;
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: #ffffff;
+  border: 3px solid #40bad5;
+  border-radius: 50%;
+  left: -38px;
+  top: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 4px rgba(64, 186, 213, 0.15);
+}
+
+.timeline ul li:hover:before {
+  background-color: #038ccf;
+  border-color: #038ccf;
+  box-shadow: 0 0 12px 4px rgba(3, 140, 207, 0.35);
+  transform: scale(1.2);
+}
+
+@media (max-width: 576px) {
+  .timeline {
+    padding: 24px;
+  }
+  .timeline ul {
+    padding-left: 20px;
+  }
+  .timeline ul li:before {
+    left: -28px;
+  }
+}
