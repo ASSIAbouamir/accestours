@@ -105,4 +105,4 @@ Puis accédez à l'application dans votre navigateur via : `http://localhost:800
 
 Utilisez ces identifiants de test pour explorer la plateforme avec des données complètes :
 *   **Identifiant / Email :** `assialsm0@gmail.com`
-*   **Mot de passe :** `2001`
+*   **Mot de passe :** `2024`
