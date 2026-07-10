@@ -1,4 +1,4 @@
-# 🌍 Acces Tours — Gestion Voyageur & Suivi Activités
+<img width="1908" height="4579" alt="image" src="https://github.com/user-attachments/assets/b1df5486-43ad-499c-9067-ccd372289cd2" /># 🌍 Acces Tours — Gestion Voyageur & Suivi Activités
 
 **Acces Tours** est une application web PHP/MySQL moderne, interactive et responsive conçue pour les agences réceptives de voyage et de tourisme. Elle offre une plateforme complète pour l'authentification interactive des utilisateurs, la gestion des profils parent/voyageur, le suivi comportemental et statistique des enfants, la planification d'activités hebdomadaires avec cartographie interactive, et un portail de déclarations/alertes.
 
@@ -106,3 +106,25 @@ Puis accédez à l'application dans votre navigateur via : `http://localhost:800
 Utilisez ces identifiants de test pour explorer la plateforme avec des données complètes :
 *   **Identifiant / Email :** `assialsm0@gmail.com`
 *   **Mot de passe :** `2024`
+
+<img width="1920" height="4209" alt="image" src="https://github.com/user-attachments/assets/3389131c-003f-48a1-84bd-c9bb392525a5" />
+<img width="1908" height="5353" alt="image" src="https://github.com/user-attachments/assets/dfeb4dfc-307a-4977-bfd8-0dd90a057446" />
+<img width="1908" height="1318" alt="image" src="https://github.com/user-attachments/assets/239f4b43-b7c7-4cd9-87e3-b521632877c7" />
+<img width="1908" height="2346" alt="image" src="https://github.com/user-attachments/assets/a1320ee9-90f7-4d56-8bf8-4aa79b4135d3" />
+<img width="1908" height="9166" alt="image" src="https://github.com/user-attachments/assets/76b475f6-9fe9-4d6d-9604-8ca0274a8d40" />
+<img width="1908" height="1632" alt="image" src="https://github.com/user-attachments/assets/c696b259-e2cb-428f-874f-46acacdbe529" />
+<img width="1908" height="3967" alt="image" src="https://github.com/user-attachments/assets/277a0b4f-606e-4f1d-9981-30c3dc149971" />
+<img width="1908" height="2736" alt="image" src="https://github.com/user-attachments/assets/16ebdb5a-3b31-45f7-9487-73d0ccd224fd" />
+<img width="1908" height="1852" alt="image" src="https://github.com/user-attachments/assets/17ab970a-cf1f-447a-9866-98ea89720013" />
+<img width="1908" height="2130" alt="image" src="https://github.com/user-attachments/assets/49a2f577-1f17-4f28-aca6-8a48d3dccf9b" />
+
+
+
+
+
+
+
+
+
+
+
