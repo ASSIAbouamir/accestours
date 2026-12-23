@@ -1,3 +1,5 @@
+[English version](README.md)
+
 <img width="1908" height="4579" alt="image" src="https://github.com/user-attachments/assets/b1df5486-43ad-499c-9067-ccd372289cd2" /># 🌍 Acces Tours — Gestion Voyageur & Suivi Activités
 
 **Acces Tours** est une application web PHP/MySQL moderne, interactive et responsive conçue pour les agences réceptives de voyage et de tourisme. Elle offre une plateforme complète pour l'authentification interactive des utilisateurs, la gestion des profils parent/voyageur, le suivi comportemental et statistique des enfants, la planification d'activités hebdomadaires avec cartographie interactive, et un portail de déclarations/alertes.
@@ -87,10 +89,7 @@ git clone https://github.com/ASSIAbouamir/accestours.git
    ```bash
    mysql -u root -p trp < sqlDump/trp.sql
    ```
-4. Vérifiez la configuration de connexion dans [doa.php](file:///c:/Users/utiliser/Downloads/accestours-main/accestours-main/doa.php) :
-   ```php
-   $pdo = new PDO("mysql:host=localhost;dbname=trp", 'root', '');
-   ```
+4. Si votre base n'utilise pas `root` sans mot de passe, copiez `.env.example` vers `.env` et modifiez les valeurs `DB_...`. Pour le formulaire de contact, remplissez aussi les valeurs `SMTP_...`.
 
 ### 4. Lancer l'Application
 Démarrez le serveur intégré de PHP à la racine du projet :
@@ -104,8 +103,8 @@ Puis accédez à l'application dans votre navigateur via : `http://localhost:800
 ## 🔑 Identifiants de Test
 
 Utilisez ces identifiants de test pour explorer la plateforme avec des données complètes :
-*   **Identifiant / Email :** `assialsm0@gmail.com`
-*   **Mot de passe :** `2024`
+*   **Identifiant / Email :** `demo@example.com`
+*   **Mot de passe :** `demo2026`
 
 <img width="1920" height="4209" alt="image" src="https://github.com/user-attachments/assets/3389131c-003f-48a1-84bd-c9bb392525a5" />
 <img width="1908" height="5353" alt="image" src="https://github.com/user-attachments/assets/dfeb4dfc-307a-4977-bfd8-0dd90a057446" />
