@@ -1,85 +1,59 @@
 <?php
-if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
+/** Sends the contact form by e-mail with PHPMailer. */
 
-    if ( empty( $_POST["Name"] ) ) {
-        header( "Location: contact.php?sent=false&err=NameIsRequired" );
-    } else {
-        $name = test_input( $_POST["Name"] );
-    }
-
-    if ( empty( $_POST["Email"] ) ) {
-        header( "Location: contact.php?sent=false&err=EmailIsRequired" );
-    } else {
-        $email = test_input( $_POST["Email"] );
-    }
-
-    if ( empty( $_POST["Subject"] ) ) {
-        header( "Location: contact.php?sent=false&err=SubjectIsRequired" );
-    } else {
-        $subject = test_input( $_POST["Subject"] );
-    }
-
-    if ( empty( $_POST["Message"] ) ) {
-        header( "Location: contact.php?sent=false&err=MessageIsRequired" );
-    } else {
-        $message = test_input( $_POST["Message"] );
-    }
-}
-
-function test_input( $data ) {
-    $data = trim( $data );
-    $data = stripslashes( $data );
-    $data = htmlspecialchars( $data );
-    return $data;
-}
-/*##########Script Information#########
-# Purpose: Send mail Using PHPMailer#
-#          & Gmail SMTP Server 	  #
-# Created: 24-11-2019 			  #
-#	Author : Hafiz Haider			  #
-# Version: 1.0					  #
-# Website: www.BroExperts.com 	  #
-#####################################*/
-
-//Include required PHPMailer files
+require 'config.php';
 require 'PHPMailer.php';
 require 'SMTP.php';
 require 'Exception.php';
-//Define name spaces
+
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
-use PHPMailer\PHPMailer\Exception;
-//Create instance of PHPMailer
-$mail = new PHPMailer();
-//Set mailer to use smtp
-$mail->isSMTP();
-//Define smtp host
-$mail->Host = "smtp.gmail.com";
-//Enable smtp authentication
-$mail->SMTPAuth = true;
-//Set smtp encryption type ( ssl/tls )
-$mail->SMTPSecure = "tls";
-//Port to connect smtp
-$mail->Port = "587";
-//Set gmail username
-$mail->Username = "auclair.anass@gmail.com";
-//Set gmail password
-$mail->Password = "iggovfbkjmqdczim";
-//Email subject
-$mail->Subject = "$email ($subject)";
-//Set sender email
-$mail->setFrom( $email, $name );
-//Enable HTML
-$mail->isHTML( false );
-//Email body
-$mail->Body = $message;
-//Add recipient
-$mail->addAddress( 'azeroual.anass2015@gmail.com' );
-//Finally send email
-if ( $mail->send() ) {
-    header( "Location: contact.php?sent=true" );
-} else {
-    header( "Location: contact.php?sent=false" );
+
+function redirect_to_contact( string $query ): void
+{
+    header( "Location: contact.php?" . $query );
+    exit;
 }
-//Closing smtp connection
+
+if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
+    redirect_to_contact( "sent=false" );
+}
+
+$fields = [];
+foreach ( [ 'Name', 'Email', 'Subject', 'Message' ] as $field ) {
+    $fields[$field] = trim( (string) ( $_POST[$field] ?? '' ) );
+    if ( $fields[$field] === '' ) {
+        redirect_to_contact( "sent=false&err={$field}IsRequired" );
+    }
+}
+if ( !filter_var( $fields['Email'], FILTER_VALIDATE_EMAIL ) ) {
+    redirect_to_contact( "sent=false&err=EmailIsInvalid" );
+}
+
+$user = config( 'SMTP_USER' );
+$recipient = config( 'CONTACT_RECIPIENT', $user );
+if ( $user === '' || $recipient === '' ) {
+    error_log( 'Contact form: SMTP_USER and CONTACT_RECIPIENT are not configured.' );
+    redirect_to_contact( "sent=false" );
+}
+
+$phone = trim( (string) ( $_POST['Phone'] ?? '' ) );
+
+$mail = new PHPMailer();
+$mail->CharSet = PHPMailer::CHARSET_UTF8;
+$mail->isSMTP();
+$mail->Host = config( 'SMTP_HOST', 'smtp.gmail.com' );
+$mail->Port = (int) config( 'SMTP_PORT', '587' );
+$mail->SMTPAuth = true;
+$mail->SMTPSecure = "tls";
+$mail->Username = $user;
+$mail->Password = config( 'SMTP_PASSWORD' );
+$mail->setFrom( $user, 'Acces Tours' );
+$mail->addReplyTo( $fields['Email'], $fields['Name'] );
+$mail->addAddress( $recipient );
+$mail->isHTML( false );
+$mail->Subject = "{$fields['Email']} ({$fields['Subject']})";
+$mail->Body = $fields['Message'] . ( $phone === '' ? '' : "\n\nTel: " . $phone );
+
+$sent = $mail->send();
 $mail->smtpClose();
+redirect_to_contact( $sent ? "sent=true" : "sent=false" );

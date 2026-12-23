@@ -1,41 +1,67 @@
 <?php
 
+require_once __DIR__ . '/config.php';
+
 class DAO {
 
     function __construct() {
     }
 
-    function connexion() {
-        $pdo = new PDO( "mysql:host=localhost;dbname=trp", 'root', '' ) ;
+    private $pdo = null;
 
-        return $pdo;
+    function connexion() {
+        if ( $this->pdo === null ) {
+            $this->pdo = new PDO(
+                config( 'DB_DSN', 'mysql:host=localhost;dbname=trp;charset=utf8mb4' ),
+                config( 'DB_USER', 'root' ),
+                config( 'DB_PASSWORD' ),
+                [ PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION ]
+            );
+        }
+        return $this->pdo;
     }
 
     function isUser( $login, $passe ) {
-        $pdo = $this->connexion();
-        $pdostat = $pdo->prepare( "select * from users where email=:email and password=:password" );
-        $pdostat->execute( array( ":email"=> $login, ":password"=>$passe ) ) ;
-        $resDataLogin = $pdostat->fetch();
-        // var_dump( $resDataLogin );
-        // echo "<pre>";
-        // print_r( $resDataLogin );
-        // echo "<pre>";
-        // die("if");
-        if ( $resDataLogin ) {
-            // login successfull
-            session_start();
-            $_SESSION['email'] = $resDataLogin['email'];
-            $_SESSION['password'] = $resDataLogin['password'];
-            $_SESSION['id'] = $resDataLogin['id'];
-            $_SESSION['nom'] = $resDataLogin['nom'];
-            $_SESSION['prenom'] = $resDataLogin['prenom'];
-            $_SESSION['job'] = $resDataLogin['job'];
-            $_SESSION['photo'] = $resDataLogin['photo'];
-            $_SESSION['paragraphe'] = $resDataLogin['paragraphe'];
-            return true;
-        } else {
+        $user = $this->checkPassword( (string) $login, (string) $passe );
+        if ( $user === null ) {
             return false;
         }
+
+        if ( session_status() !== PHP_SESSION_ACTIVE ) {
+            session_start();
+        }
+        session_regenerate_id( true );
+        foreach ( [ 'email', 'id', 'nom', 'prenom', 'job', 'photo', 'paragraphe' ] as $field ) {
+            $_SESSION[$field] = $user[$field];
+        }
+        return true;
+    }
+
+    /**
+     * Returns the user when the password is right, null otherwise.
+     * Passwords still stored in plain text are accepted once, then hashed.
+     */
+    function checkPassword( string $email, string $password ): ?array {
+        $pdostat = $this->connexion()->prepare( "select * from users where email=:email" );
+        $pdostat->execute( array( ":email" => $email ) );
+        $user = $pdostat->fetch( PDO::FETCH_ASSOC );
+        if ( !$user ) {
+            return null;
+        }
+
+        $stored = $user['password'];
+        $isHashed = password_get_info( $stored )['algoName'] !== 'unknown';
+        $valid = $isHashed ? password_verify( $password, $stored ) : hash_equals( $stored, $password );
+        if ( !$valid ) {
+            return null;
+        }
+
+        if ( !$isHashed || password_needs_rehash( $stored, PASSWORD_DEFAULT ) ) {
+            $update = $this->connexion()->prepare( "update users set password=:password where id=:id" );
+            $update->execute( array( ":password" => password_hash( $password, PASSWORD_DEFAULT ), ":id" => $user['id'] ) );
+        }
+        unset( $user['password'] );
+        return $user;
     }
 
     function getUserByID($id) {
@@ -57,16 +83,16 @@ class DAO {
         }
     }
 
+    /** Returns a child of the connected parent. Other families' children are never returned. */
     function getChildByID($id) {
-        $pdo = $this->connexion();
-        $pdostat = $pdo->prepare( "select * from childs where childs.id=:id");
-        $pdostat->execute( array( ":id"=> $id)) ;
+        $pdostat = $this->connexion()->prepare( "select * from childs where id=:id and parentID=:parent" );
+        $pdostat->execute( array( ":id"=> $id, ":parent"=> $_SESSION['id'] ?? 0 ) );
         $child = $pdostat->fetch();
-        if ( $child ) {
-            return $child;
-        } else {
+        if ( !$child ) {
             header( "location:listChilds.php" );
+            exit;
         }
+        return $child;
     }
 
     function getPlanning($day) {

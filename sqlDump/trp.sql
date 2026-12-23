@@ -98,7 +98,7 @@ CREATE TABLE `contacts` (
 
 CREATE TABLE `login` (
   `id` int(11) NOT NULL,
-  `password` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
   `email` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -107,8 +107,8 @@ CREATE TABLE `login` (
 --
 
 INSERT INTO `login` (`id`, `password`, `email`) VALUES
-(1, '2002&2001', 'assialsm0@gmail.com'),
-(2, 'Assia', 'assia.test@gmail.com');
+(1, '$2y$10$kT/y9keEtuA8h8ezfuwJf.xKFJsneAc.rFBiSgAxKH405p0BIqWUm', 'demo@example.com'),
+(2, '$2y$10$kT/y9keEtuA8h8ezfuwJf.xKFJsneAc.rFBiSgAxKH405p0BIqWUm', 'demo2@example.com');
 
 -- --------------------------------------------------------
 
@@ -164,8 +164,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `email`, `password`, `nom`, `prenom`, `job`, `photo`, `paragraphe`) VALUES
-(1, 'assialsm0@gmail.com', '2001', 'BOUAMIR', 'ASSIA', 'Archetecte', '1.jpg', 'je suis Asssia 19 un archetecte et devlopeur en meme temp j\'ai fait plusieur projet'),
-(2, 'assia.test@gmail.com', '2002', 'Bouamir', 'maryeme', 'proffesseure', '2.jpg', ' Alhamdulilah, I have completed level two requirements on Fiverr :), Thanks to my Allah and thanks to all clieAlhamdulilah, I have completed level two requirements on Fiverr :), Thanks to my Allah and');
+(1, 'demo@example.com', '$2y$10$kT/y9keEtuA8h8ezfuwJf.xKFJsneAc.rFBiSgAxKH405p0BIqWUm', 'BOUAMIR', 'ASSIA', 'Archetecte', '1.jpg', 'je suis Asssia 19 un archetecte et devlopeur en meme temp j\'ai fait plusieur projet'),
+(2, 'demo2@example.com', '$2y$10$kT/y9keEtuA8h8ezfuwJf.xKFJsneAc.rFBiSgAxKH405p0BIqWUm', 'Bouamir', 'maryeme', 'proffesseure', '2.jpg', ' Alhamdulilah, I have completed level two requirements on Fiverr :), Thanks to my Allah and thanks to all clieAlhamdulilah, I have completed level two requirements on Fiverr :), Thanks to my Allah and');
 
 --
 -- Indexes for dumped tables
