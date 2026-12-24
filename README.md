@@ -1,130 +1,85 @@
-<img width="1908" height="4579" alt="image" src="https://github.com/user-attachments/assets/b1df5486-43ad-499c-9067-ccd372289cd2" /># 🌍 Acces Tours — Gestion Voyageur & Suivi Activités
+# Acces Tours
 
-**Acces Tours** est une application web PHP/MySQL moderne, interactive et responsive conçue pour les agences réceptives de voyage et de tourisme. Elle offre une plateforme complète pour l'authentification interactive des utilisateurs, la gestion des profils parent/voyageur, le suivi comportemental et statistique des enfants, la planification d'activités hebdomadaires avec cartographie interactive, et un portail de déclarations/alertes.
+[![CI](https://github.com/ASSIAbouamir/accestours/actions/workflows/ci.yml/badge.svg)](https://github.com/ASSIAbouamir/accestours/actions/workflows/ci.yml)
+![PHP](https://img.shields.io/badge/PHP-8-777BB4)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1)
 
----
+A PHP and MySQL web app for a travel agency that organises group trips for children. Parents follow the programme, their child's activities and health alerts. [Version française](README.fr.md)
 
-## 🌟 Fonctionnalités Clés
+<details>
+<summary>Screenshot</summary>
 
-### 🔒 1. Espace Membre & Profils (Sécurisé & Animé)
-*   **Connexion Interactive ("Yeti/Panda" Effect) :** Interface de connexion moderne dotée d'un avatar interactif qui suit la saisie de l'email avec ses yeux et se cache les yeux lors de la saisie du mot de passe.
-*   **Profil Voyageur Symétrique :** Une page de profil harmonieuse et symétrique avec des badges turquoise. Affiche les détails personnels (Nom, Prénom, Téléphone, Ville, Rôle "Parent & Développeuse", Biographie, Date de création, Dernière connexion) ainsi que des statistiques calculées (durée du voyage, nombre d'enfants).
+<img src="https://github.com/user-attachments/assets/b1df5486-43ad-499c-9067-ccd372289cd2" alt="Acces Tours page" width="700">
 
-### 📊 2. Suivi & Statistiques des Enfants
-*   **Grille de Cartes Responsive :** Liste des enfants associés au parent sous forme de cartes élégantes avec avatars et tags de statut "Suivi Actif".
-*   **Tableau de Bord Comportemental :** Visualisation dynamique des compétences et des traits (Curiosité, Créativité, Concentration, Esprit d'équipe, etc.) grâce à un graphique radar **Chart.js** personnalisé avec un thème clair moderne et des contrastes optimisés.
+</details>
 
-### ⚠️ 3. Portail de Déclarations & Alertes (Espace Parent)
-*   **Ajout d'Enfants :** Formulaire direct permettant d'enregistrer un nouvel enfant lié au compte du parent en base de données.
-*   **Gestion des Alertes Médicales :** Formulaire sécurisé permettant de déclarer des allergies, des restrictions alimentaires ou des traitements médicaux d'urgence pour chaque enfant.
+## Features
 
-### 📅 4. Programme de la Semaine & Activités (Weekly Planner)
-*   **Navigation Hexagonale :** Menu en grille hexagonale stylisée avec effets de transition turquoise/bleu pour sélectionner le jour de la semaine.
-*   **Ligne du Temps & Cartographie Leaflet :** Timeline d'activités et carte interactive **Leaflet.js** personnalisée avec le style premium *Light Voyager* et un marqueur turquoise pour localiser les événements.
+- Animated login page and parent profile
+- Child cards with a behaviour radar chart (Chart.js)
+- Child registration, allergy and medical alerts
+- Weekly programme with an interactive map (Leaflet)
+- French and English interface
+- Contact form sent by e-mail (PHPMailer)
 
-### 🏢 5. Pages Institutionnelles & Contact
-*   **À Propos (Refondée) :** Page enrichie décrivant l'histoire de l'agence (timeline horizontale), ses valeurs, des compteurs statistiques animés, des témoignages clients et une présentation de l'équipe.
-*   **Contact :** Formulaire fonctionnel pour joindre l'administration, avec intégration sécurisée de PHPMailer.
+## Architecture
 
----
-
-## 📁 Structure du Projet
-
-```text
-accestours-main/
-├── .vscode/               # Configuration de l'éditeur
-├── assets/                # Assets globaux (polices, icônes)
-├── pic/                   # Images et avatars de l'application
-├── sqlDump/               # Fichier SQL pour l'initialisation de la base de données
-│   └── trp.sql            # Dump de la base de données MySQL
-├── about.php              # Page À propos avec timeline et compteurs
-├── admin.php              # Portail Parent : Déclarations & Alertes
-├── connexion.php          # Contrôleur d'authentification
-├── contact.php            # Formulaire de contact client
-├── days.php               # Détails des activités d'un jour spécifique
-├── doa.php                # Data Access Object (Abstraction Base de Données)
-├── footer.php             # Pied de page partagé et dynamique
-├── index.php              # Page d'accueil / Tableau de bord principal
-├── lang.php               # Système multilingue (Français/Anglais)
-├── listChilds.php         # Grille responsive des enfants
-├── login.php              # Formulaire de connexion animé
-├── logout.php             # Script de déconnexion et destruction de session
-├── menu.php               # Barre de navigation partagée
-├── planning.php           # Planning hebdomadaire et carte Leaflet
-├── profile.php            # Page de profil parent / développeur
-├── send.php               # Script d'envoi d'email de contact
-├── services.html          # Présentation des prestations
-├── task.md                # Liste des tâches et améliorations terminées
-├── yourchild.php          # Visualisation Chart.js des performances de l'enfant
-└── [Fichiers CSS]         # Stylesheets spécifiques (S.css, plan.css, etc.)
+```mermaid
+flowchart LR
+    U[Parent] --> P[PHP pages]
+    P --> D[doa.php<br/>data access, PDO]
+    D --> M[(MySQL)]
+    P --> S[send.php<br/>PHPMailer]
+    C[.env] --> F[config.php]
+    F --> D
+    F --> S
 ```
 
----
+| File | Role |
+| --- | --- |
+| `index.php`, `about.php`, `contact.php` | Public pages |
+| `login.php`, `connexion.php`, `logout.php` | Login |
+| `profile.php`, `listChilds.php`, `yourchild.php`, `admin.php` | Parent area |
+| `planning.php`, `plan.php`, `days.php`, `time.php` | Programme |
+| `doa.php` | Database access |
+| `config.php` | Settings |
+| `sqlDump/trp.sql` | Database with demo data |
 
-## 🛠️ Stack Technique
+## Quick start
 
-*   **Backend :** PHP (Architecture procédurale, PDO sécurisé, intégration DAO).
-*   **Base de données :** MySQL / MariaDB.
-*   **Frontend :** HTML5, CSS3 personnalisé, Chart.js, Leaflet.js, Polices Google Fonts (Outfit, Roboto), Icônes FontAwesome 6, animations CSS.
-*   **Mailing :** PHPMailer (pour l'envoi d'emails).
+Requires PHP 8 with `pdo_mysql`, and MySQL or MariaDB.
 
----
-
-## 🚀 Guide d'Installation Local
-
-### 1. Prérequis
-Assurez-vous de disposer d'un serveur Web local supportant PHP et MySQL (ex. Laragon, XAMPP ou serveur PHP autonome).
-
-### 2. Cloner le Projet
 ```bash
 git clone https://github.com/ASSIAbouamir/accestours.git
-```
-
-### 3. Configurer la Base de Données
-1. Lancez votre serveur MySQL/MariaDB.
-2. Créez une base de données nommée `trp`.
-3. Importez le fichier SQL situé dans `sqlDump/trp.sql` :
-   ```bash
-   mysql -u root -p trp < sqlDump/trp.sql
-   ```
-4. Vérifiez la configuration de connexion dans [doa.php](file:///c:/Users/utiliser/Downloads/accestours-main/accestours-main/doa.php) :
-   ```php
-   $pdo = new PDO("mysql:host=localhost;dbname=trp", 'root', '');
-   ```
-
-### 4. Lancer l'Application
-Démarrez le serveur intégré de PHP à la racine du projet :
-```bash
+cd accestours
+mysql -u root -p -e "CREATE DATABASE trp"
+mysql -u root -p trp < sqlDump/trp.sql
 php -S localhost:8000
 ```
-Puis accédez à l'application dans votre navigateur via : `http://localhost:8000/login.php`
 
----
+Open `http://localhost:8000/login.php`. Demo account: `demo@example.com` / `demo2026`.
 
-## 🔑 Identifiants de Test
+To change the database access or turn on the contact form, copy `.env.example` to `.env` and edit it. Make sure your web server does not serve `.env`.
 
-Utilisez ces identifiants de test pour explorer la plateforme avec des données complètes :
-*   **Identifiant / Email :** `assialsm0@gmail.com`
-*   **Mot de passe :** `2024`
+## Security
 
-<img width="1920" height="4209" alt="image" src="https://github.com/user-attachments/assets/3389131c-003f-48a1-84bd-c9bb392525a5" />
-<img width="1908" height="5353" alt="image" src="https://github.com/user-attachments/assets/dfeb4dfc-307a-4977-bfd8-0dd90a057446" />
-<img width="1908" height="1318" alt="image" src="https://github.com/user-attachments/assets/239f4b43-b7c7-4cd9-87e3-b521632877c7" />
-<img width="1908" height="2346" alt="image" src="https://github.com/user-attachments/assets/a1320ee9-90f7-4d56-8bf8-4aa79b4135d3" />
-<img width="1908" height="9166" alt="image" src="https://github.com/user-attachments/assets/76b475f6-9fe9-4d6d-9604-8ca0274a8d40" />
-<img width="1908" height="1632" alt="image" src="https://github.com/user-attachments/assets/c696b259-e2cb-428f-874f-46acacdbe529" />
-<img width="1908" height="3967" alt="image" src="https://github.com/user-attachments/assets/277a0b4f-606e-4f1d-9981-30c3dc149971" />
-<img width="1908" height="2736" alt="image" src="https://github.com/user-attachments/assets/16ebdb5a-3b31-45f7-9487-73d0ccd224fd" />
-<img width="1908" height="1852" alt="image" src="https://github.com/user-attachments/assets/17ab970a-cf1f-447a-9866-98ea89720013" />
-<img width="1908" height="2130" alt="image" src="https://github.com/user-attachments/assets/49a2f577-1f17-4f28-aca6-8a48d3dccf9b" />
+- Passwords are hashed. Old plain-text passwords are hashed at the next login.
+- Login and child records use prepared statements.
+- A parent can only open their own children's records.
+- Credentials stay in `.env`, outside the repository.
 
+**Not ready for production:** forms have no CSRF protection, and login attempts are not limited.
 
+## Tests
 
+```bash
+php tests/auth_test.php
+```
 
+GitHub Actions also checks the syntax, imports the database and logs in with the demo account.
 
+## Author
 
+**Assia Bouamir** · [GitHub](https://github.com/ASSIAbouamir) · [LinkedIn](https://www.linkedin.com/in/assiabouamir)
 
-
-
-
-
+No license has been chosen yet, so all rights are reserved for now. PHPMailer keeps its own LGPL license.
